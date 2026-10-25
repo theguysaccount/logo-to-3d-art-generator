@@ -1,0 +1,36 @@
+<!--{
+  "path": "/svg-to-stl/",
+  "title": "SVG to STL: Turn a Logo Into a 3D Printable Model (Free, In Your Browser)",
+  "description": "Convert an SVG or PNG logo into a 3D printable STL: traced, extruded and bevelled, 60 mm across, ready for your slicer. Also exports GLB. Free, no signup, nothing uploaded.",
+  "preset": "plastic",
+  "nav": "svg-to-stl/",
+  "crumb": "SVG to STL",
+  "demo": "plastic",
+  "appName": "Logo Sculptor SVG to STL converter",
+  "h1": "SVG or PNG logo to a printable STL.",
+  "lede": "Drop in a logo, set the thickness and the bevel, and download an STL ready for your slicer, for keychains, signs, badges, fridge magnets and cookie-cutter blanks. It all runs in your browser.",
+  "dropTitle": "Drop an SVG or PNG to make an STL"
+}-->
+<section class="band prose">
+  <h2>How the conversion works</h2>
+  <ol>
+    <li>The logo is drawn at high resolution and its outline is traced, holes included. The middle of an "O" stays open, and an island inside a hole stays solid.</li>
+    <li>The outline is extruded to the depth you set and given a bevel, so edges print cleanly.</li>
+    <li>The STL is exported 60 mm along the logo's longest side. Scale it to any size in your slicer; the proportions stay the same.</li>
+  </ol>
+  <h2>Thickness and bevel for printing</h2>
+  <ul>
+    <li><strong>Depth slider:</strong> at 60 mm wide, the slider runs from about 2 mm to about 17 mm. For a keychain or badge, aim for 3 to 5 mm after scaling.</li>
+    <li><strong>Bevel:</strong> set it to zero for flat-topped prints with sharp edges, or keep a small bevel for a softer, injection-moulded look.</li>
+    <li><strong>Thin details:</strong> lines thinner than about 0.8 mm at your final size may not print on an FDM printer. Scale up, or thicken the strokes in the original artwork.</li>
+    <li><strong>Holes for keyrings</strong> aren't added automatically. Add one in your slicer or CAD tool.</li>
+  </ul>
+  <h2>GLB too</h2>
+  <p>Need the model for a website, a game engine or AR? Download the GLB, which keeps the material: chrome, gold, marble, glass or your logo's colours.</p>
+</section>
+<section class="band faq">
+  <h2>Questions</h2>
+  <details><summary>Is the STL watertight?</summary><p>The extrusion makes closed shells: a front, a back and sides around every outline, with the holes kept open. Export from any style except "Your colours" for a single solid; "Your colours" exports one shell per colour layer, which slicers combine.</p></details>
+  <details><summary>What units is the STL in?</summary><p>Millimetres: 60 mm along the logo's longest side, which is what slicers assume for STL files.</p></details>
+  <details><summary>Can I use a logo I found online?</summary><p>Only if you have the rights to it. Printing and selling another company's logo usually infringes their trademark.</p></details>
+</section>

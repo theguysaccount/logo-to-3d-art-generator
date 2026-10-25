@@ -1,0 +1,72 @@
+# Weekly: drive the live site in headless Chrome. Load every page, render every style, export
+# a video loop, a PNG, a GLB and an STL, trace an "uploaded" PNG, and check nothing goes off-site.
+# On failure it opens (or updates) an issue labelled self-test; on the next pass it closes it.
+# It only reads the live site, so a failure can never take the site down.
+name: Weekly self-test
+
+on:
+  schedule:
+    - cron: "13 8 * * 3"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Make sure Chrome is installed
+        run: |
+          if [ -x /usr/bin/google-chrome ]; then
+            echo "CHROME=/usr/bin/google-chrome" >> "$GITHUB_ENV"
+          else
+            npx --yes @puppeteer/browsers install chrome@stable --path "$RUNNER_TEMP/chrome" | tee "$RUNNER_TEMP/chrome.txt"
+            echo "CHROME=$(tail -1 "$RUNNER_TEMP/chrome.txt" | cut -d' ' -f2-)" >> "$GITHUB_ENV"
+          fi
+      - run: npm ci --no-audit --no-fund
+      - name: Self-test the live site
+        id: selftest
+        run: node scripts/selftest.mjs --url "$SITE_URL/" --report report.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: live-selftest-report
+          path: report.json
+          retention-days: 60
+      - name: Open, update or close the self-test issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUTCOME: ${{ steps.selftest.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create self-test --color B60205 --description "Weekly self-test of the live site" 2>/dev/null || true
+          open=$(gh issue list --label self-test --state open --json number --jq '.[0].number // empty')
+          if [ "$OUTCOME" = "success" ]; then
+            [ -n "$open" ] && gh issue close "$open" --comment "Passing again: $RUN_URL"
+            exit 0
+          fi
+          failed=$(node -e 'try{const r=require("./report.json");console.log(r.checks.filter(c=>!c.pass).map(c=>"- "+c.name+(c.detail?" ("+c.detail.slice(0,300)+")":"")).join("\n")||"- the self-test did not finish")}catch{console.log("- the self-test did not produce a report")}')
+          body=$(printf "The weekly self-test of %s failed on %s.\n\nFailed checks:\n%s\n\nRun: %s\n\nThe site itself is unchanged: this job only reads it. See OPERATIONS.md, \"When the weekly self-test fails\"." "$SITE_URL" "$(date -u +%Y-%m-%d)" "$failed" "$RUN_URL")
+          if [ -n "$open" ]; then gh issue comment "$open" --body "$body"; else gh issue create --title "Weekly self-test failing" --label self-test --body "$body"; fi
+
+  keepalive:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Keep scheduled workflows enabled
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/keepalive.sh

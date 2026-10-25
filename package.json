@@ -1,0 +1,17 @@
+{
+  "name": "logo-to-3d-art-generator",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs dist 4318",
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "node scripts/selftest.mjs",
+    "screens": "node scripts/screens.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "devDependencies": {
+    "puppeteer-core": "25.12.0"
+  }
+}

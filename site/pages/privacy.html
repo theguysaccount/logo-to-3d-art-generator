@@ -1,0 +1,26 @@
+<!--{
+  "path": "/privacy/",
+  "title": "Privacy: Your Logo Never Leaves Your Device · Logo Sculptor",
+  "description": "How Logo Sculptor works without uploading anything: what runs in your browser, what the page is allowed to connect to, and how to check it yourself.",
+  "nav": "privacy/",
+  "priority": 0.5
+}-->
+<article class="prose">
+  <p class="crumbs"><a href="../">Logo Sculptor</a> › Privacy</p>
+  <h1>Your logo never leaves your device.</h1>
+  <p class="lede">Logo Sculptor is a web page that does all of its work inside your browser tab. There's no server that receives logos, no account and no storage on our side.</p>
+  <h2>What runs where</h2>
+  <ul>
+    <li><strong>Loaded from this site:</strong> the page, its code (including the open-source three.js 3D library) and the sample logos.</li>
+    <li><strong>On your device only:</strong> reading your file, tracing the outline, building the 3D model, rendering, and encoding the video, PNG, GLB and STL.</li>
+    <li><strong>Sent anywhere:</strong> nothing from your logo.</li>
+  </ul>
+  <h2>Enforced by the browser</h2>
+  <p>Every page carries a Content Security Policy that tells your browser it may only connect to this site{{counterNote}}. Even if the code tried to send your logo somewhere else, the browser would block it. To check: open your browser's developer tools on the Network tab and make a video. Every request goes to this site. The code is open source at <a href="https://github.com/theguysaccount/logo-to-3d-art-generator">github.com/theguysaccount/logo-to-3d-art-generator</a>.</p>
+  <h2>Counting visits</h2>
+  <p>{{counterPolicy}}</p>
+  <h2>Logos and trademarks</h2>
+  <p>Logos are usually trademarks. Only use logos you own or have permission to use, and don't use this tool to imitate another brand. The page asks you to confirm this before it works on an uploaded logo. The sample logos are original designs made for this tool.</p>
+  <h2>Contact</h2>
+  <p>Questions and bug reports: <a href="https://github.com/theguysaccount/logo-to-3d-art-generator/issues">open an issue on GitHub</a>.</p>
+</article>

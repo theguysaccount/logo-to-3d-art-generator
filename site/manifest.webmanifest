@@ -1,0 +1,14 @@
+{
+  "name": "Logo Sculptor",
+  "short_name": "Logo Sculptor",
+  "description": "Turn a flat logo into 3D chrome, gold, marble, glass or neon art, privately in your browser.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f6f9",
+  "theme_color": "#5b3df5",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

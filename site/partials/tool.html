@@ -1,0 +1,120 @@
+<section class="tool" id="tool" data-style="{{style}}" data-stage="start" aria-label="Turn a logo into 3D">
+  <p class="notice" id="unsupported" role="alert" hidden></p>
+
+  <div data-stage="start">
+    <div class="drop" id="drop">
+      <svg class="drop-art" viewBox="0 0 120 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M14 46 L36 12 L58 46 Z"/><path d="M64 40 L86 6 L108 40 L108 50 L86 16 L64 50 Z" /><path d="M64 40 L64 50 M108 40 L108 50 M86 6 L86 16"/></g></svg>
+      <p class="drop-title">{{dropTitle}}</p>
+      <p class="drop-sub">PNG, SVG, JPG or WebP. An SVG or a PNG with a transparent background works best.</p>
+      <div class="drop-actions">
+        <button class="btn primary big" id="pick" type="button">Choose your logo</button>
+        <button class="btn ghost" id="sample" type="button">Try a sample logo</button>
+      </div>
+      <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,.svg" hidden>
+      <p class="drop-privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z"/></svg>Your logo stays on this device. Only use logos you own or have permission to use.</p>
+    </div>
+  </div>
+
+  <div data-stage="studio" hidden>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <div class="studio">
+      <div class="stage-col">
+        <div class="viewport" id="viewport"><canvas id="view" aria-label="3D preview of your logo"></canvas></div>
+        <div class="samples" id="samples" aria-label="Sample logos"></div>
+      </div>
+      <form class="controls" id="controls" novalidate>
+        <fieldset class="field">
+          <legend>Style</legend>
+          <div class="styles" id="styles"></div>
+        </fieldset>
+        <fieldset class="field" id="neon-row" hidden>
+          <legend>Neon colour</legend>
+          <div class="swatches" id="neon-colors"></div>
+        </fieldset>
+        <label class="field" id="tint-row" hidden>Glass tint <input type="color" name="tint" value="#cfe8ff"></label>
+        <fieldset class="field">
+          <legend>Motion</legend>
+          <div class="seg">
+            <label><input type="radio" name="motion" value="sway" checked><span>Sway</span></label>
+            <label><input type="radio" name="motion" value="spin"><span>Spin</span></label>
+            <label><input type="radio" name="motion" value="float"><span>Float</span></label>
+            <label><input type="radio" name="motion" value="still"><span>Still</span></label>
+          </div>
+        </fieldset>
+        <div class="two">
+          <label class="field">Depth <input type="range" name="depth" min="0" max="1" step="0.05" value="0.5"></label>
+          <label class="field">Bevel <input type="range" name="bevel" min="0" max="1" step="0.05" value="0.5"></label>
+        </div>
+        <fieldset class="field">
+          <legend>Shape</legend>
+          <div class="seg">
+            <label><input type="radio" name="shape" value="1:1" checked><span>1:1<small>Feed, profile</small></span></label>
+            <label><input type="radio" name="shape" value="9:16"><span>9:16<small>Reels, Stories</small></span></label>
+            <label><input type="radio" name="shape" value="16:9"><span>16:9<small>Intro, YouTube</small></span></label>
+          </div>
+        </fieldset>
+        <div class="two">
+          <fieldset class="field">
+            <legend>Loop length</legend>
+            <div class="seg">
+              <label><input type="radio" name="seconds" value="3"><span>3 s</span></label>
+              <label><input type="radio" name="seconds" value="5" checked><span>5 s</span></label>
+              <label><input type="radio" name="seconds" value="8"><span>8 s</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field">
+            <legend>Video size</legend>
+            <div class="seg">
+              <label><input type="radio" name="quality" value="1080" checked><span>1080p</span></label>
+              <label><input type="radio" name="quality" value="720"><span>720p</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <label class="check"><input type="checkbox" name="transparent"> Transparent background (PNG and 3D files)</label>
+        <label class="check"><input type="checkbox" name="watermark" checked> Small “made with Logo Sculptor” mark in the corner</label>
+        <div class="export">
+          <button class="btn primary big" id="make-video" type="button">Make the video loop</button>
+          <div class="export-row">
+            <button class="btn small" id="png" type="button">PNG image</button>
+            <button class="btn small" id="glb" type="button">GLB 3D model</button>
+            <button class="btn small" id="stl" type="button">STL for 3D printing</button>
+          </div>
+        </div>
+        <button class="btn ghost small" id="change" type="button">Use a different logo</button>
+      </form>
+    </div>
+
+    <div class="render" id="render-box" hidden>
+      <p id="render-status" role="status" aria-live="polite">Rendering…</p>
+      <div class="progress"><span id="render-bar"></span></div>
+    </div>
+
+    <figure class="result" id="result" hidden>
+      <video id="video" controls playsinline loop muted></video>
+      <figcaption>
+        <p class="result-title">Your loop is ready.</p>
+        <p class="meta" id="result-meta"></p>
+        <div class="actions">
+          <a class="btn primary big" id="download" href="#" download>Download video</a>
+          <button class="btn" id="share" type="button" hidden>Share…</button>
+        </div>
+        <div class="actions">
+          <button class="btn ghost small" id="copy-link" type="button">Copy link to this tool</button>
+        </div>
+        <p class="fine">Made on this device. It loops cleanly: the last frame leads straight back into the first.</p>
+      </figcaption>
+    </figure>
+  </div>
+
+  <dialog id="rights" aria-labelledby="rights-h">
+    <form method="dialog">
+      <h2 id="rights-h">Is this your logo?</h2>
+      <p>Only turn logos into 3D art if they're yours or you have permission to use them. Don't use this tool to copy or imitate someone else's brand.</p>
+      <label class="check"><input type="checkbox" id="rights-ok"> I own this logo, or I have permission to use it.</label>
+      <div class="dialog-actions">
+        <button class="btn ghost" value="cancel">Cancel</button>
+        <button class="btn primary" value="ok" id="rights-go" disabled>Continue</button>
+      </div>
+    </form>
+  </dialog>
+</section>
